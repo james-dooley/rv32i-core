@@ -1,0 +1,17 @@
+# Verilator build output
+obj_dir/
+build/
+
+# Waveform dumps
+*.vcd
+*.fst
+
+# Compiled programs
+*.o
+*.elf
+*.bin
+
+# Vivado junk
+.Xil/
+*.jou
+*.log
