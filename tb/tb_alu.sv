@@ -2,11 +2,14 @@ module tb_alu;
 
 // Define the custom type
 typedef enum logic [3:0] {
-   ALU_ADD = 4'b0000,
-   ALU_SUB = 4'b0001,
-   ALU_AND = 4'b0010,
-   ALU_OR  = 4'b0011,
-   ALU_XOR = 4'b0100
+   ALU_ADD,
+   ALU_SUB,
+   ALU_AND,
+   ALU_OR,
+   ALU_XOR,
+   ALU_SLL,
+   ALU_SRL,
+   ALU_SRA 
 } alu_op_t;
 
 //ALU signals
@@ -62,6 +65,19 @@ initial begin
     check(32'h0, 32'h0, ALU_XOR, 32'h0); //all 0s
     check(32'hFF_FF_FF_FF, 32'hFF_FF_FF_FF, ALU_XOR, 32'h0); //all 1s
     check(32'hAA_AA_AA_AA, 32'h55_55_55_55, ALU_XOR, 32'hFF_FF_FF_FF); //alternating 0s and 1s
+
+    //SHIFT LEFT
+    check(32'h00_10_00_00, 32'h00_00_00_01, ALU_SLL, 32'h00_20_00_00); // sanity check
+    check(32'h00_00_00_10, 32'h11_11_11_03, ALU_SLL, 32'h00_00_00_80); // check that only bottom 5 bits matter
+
+    //SHIFT RIGHT
+    check(32'h00_F0_00_00, 32'h00_00_00_01, ALU_SRL, 32'h00_78_00_00); // sanity check
+    check(32'h00_00_00_10, 32'h11_11_11_03, ALU_SRL, 32'h00_00_00_02); // check that only bottom 5 bits matter
+    check(32'h80_10_00_00, 32'h00_00_00_01, ALU_SRL, 32'h40_08_00_00); // SRL must fill with 0, not sign bit
+
+    //SHIFT RIGHT ARITHMETIC
+    check(32'h80_10_00_00, 32'h00_00_00_01, ALU_SRA, 32'hC0_08_00_00); // sanity check
+    check(32'h80_10_00_00, 32'h11_11_11_01, ALU_SRA, 32'hC0_08_00_00); // check that only bottom 5 bits matter
 
     //DEFAULT
     check(32'hFF_FF_FF_FF, 32'hFF_FF_FF_FF, 4'hF, 32'h0); //should be 0 no matter what

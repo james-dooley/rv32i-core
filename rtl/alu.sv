@@ -7,12 +7,14 @@ module alu(
 
 // Define the custom type
 typedef enum logic [3:0] {
-   ALU_ADD = 4'b0000,
-   ALU_SUB = 4'b0001,
-   ALU_AND = 4'b0010,
-   ALU_OR  = 4'b0011,
-   ALU_XOR = 4'b0100
-
+   ALU_ADD,
+   ALU_SUB,
+   ALU_AND,
+   ALU_OR,
+   ALU_XOR,
+   ALU_SLL,
+   ALU_SRL,
+   ALU_SRA 
 } alu_op_t;
 
 
@@ -24,6 +26,9 @@ always_comb begin
         ALU_AND:    out =   a & b;
         ALU_OR:     out =   a | b;
         ALU_XOR:    out =   a ^ b;
+        ALU_SLL:    out = a << b[4:0];
+        ALU_SRL:    out = a >> b[4:0];
+        ALU_SRA:     out = $signed(a) >>> b[4:0];
 
         default: out = 32'b0;
 
