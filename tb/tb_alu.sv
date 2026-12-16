@@ -9,7 +9,9 @@ typedef enum logic [3:0] {
    ALU_XOR,
    ALU_SLL,
    ALU_SRL,
-   ALU_SRA 
+   ALU_SRA,
+   ALU_SLT,
+   ALU_SLTU
 } alu_op_t;
 
 //ALU signals
@@ -78,6 +80,16 @@ initial begin
     //SHIFT RIGHT ARITHMETIC
     check(32'h80_10_00_00, 32'h00_00_00_01, ALU_SRA, 32'hC0_08_00_00); // sanity check
     check(32'h80_10_00_00, 32'h11_11_11_01, ALU_SRA, 32'hC0_08_00_00); // check that only bottom 5 bits matter
+
+    //SET LESS THAN SIGNED
+    check(32'h80_00_00_00, 32'h00_00_00_01, ALU_SLT, 32'h1); // sanity check
+    check(32'h00_00_00_01, 32'h80_00_00_00, ALU_SLT, 32'h0);
+    check(32'd7, 32'd7, ALU_SLT, 32'h0); // equal
+
+    //SET LESS THAN UNSIGNED
+    check(32'h80_00_00_00, 32'h00_00_00_01, ALU_SLTU, 32'h0); // sanity check
+    check(32'h00_00_00_01, 32'h80_00_00_00, ALU_SLTU, 32'h1);
+    check(32'd7, 32'd7, ALU_SLTU, 32'h0); // equal
 
     //DEFAULT
     check(32'hFF_FF_FF_FF, 32'hFF_FF_FF_FF, 4'hF, 32'h0); //should be 0 no matter what

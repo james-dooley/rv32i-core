@@ -14,7 +14,9 @@ typedef enum logic [3:0] {
    ALU_XOR,
    ALU_SLL,
    ALU_SRL,
-   ALU_SRA 
+   ALU_SRA,
+   ALU_SLT,
+   ALU_SLTU
 } alu_op_t;
 
 
@@ -28,7 +30,9 @@ always_comb begin
         ALU_XOR:    out =   a ^ b;
         ALU_SLL:    out = a << b[4:0];
         ALU_SRL:    out = a >> b[4:0];
-        ALU_SRA:     out = $signed(a) >>> b[4:0];
+        ALU_SRA:    out = $signed(a) >>> b[4:0];
+        ALU_SLT:    out =  {31'b0, $signed(a) <  $signed(b)};
+        ALU_SLTU:   out = {31'b0, a < b};
 
         default: out = 32'b0;
 
