@@ -44,7 +44,7 @@ write_en = 0; //stop writing
 endtask
 
 //check if write wrote
-task automatic check_read(
+task automatic check_reg(
     input logic [4:0]  addr,
     input logic [31:0] expected
 );
@@ -61,3 +61,35 @@ task automatic check_read(
         errors++;
     end
 endtask
+
+initial begin
+    //X0 holds 0
+    write_reg(5'd0, 32'd1, 1'b1); //Attempt to write to x0
+    check_reg(5'd0, 32'd0);// x0 should output 0
+
+    //X10 holds 1
+    write_reg(5'd10, 32'd1, 1'b1);
+    check_reg(5'd10, 32'd1);
+
+    //X10 still holds 1
+    write_reg(5'd10, 32'd2, 1'b0);
+    check_reg(5'd10, 32'd1);
+
+    //X10 overwrite to DEADBEEF
+    write_reg(5'd10, 32'hDEADBEEF, 1'b1);
+    check_reg(5'd10, 32'hDEADBEEF);
+
+
+    // Write a unique value to every register
+    for (int i = 0; i < 32; i++)
+        write_reg(i[4:0], 32'hDEAFBEEF + i, 1'b1);
+
+    // Read them all back; x0 must still be 0
+    for (int i = 0; i < 32; i++)
+        check_reg(i[4:0], (i == 0) ? 32'h0 : 32'hDEAFBEEF + i);
+
+    if (errors == 0) $display("ALL TESTS PASSED");
+    else $display("%0d TEST(S) FAILED", errors);
+    $finish;
+end
+endmodule

@@ -19,7 +19,7 @@ assign rs2_data = (rs2_addr == 5'b0) ? 32'b0 : registers[rs2_addr];
 
 //SEQUENTIAL LOGIC (info coming back from ALU)
 always_ff @ (posedge clk) begin
-    if (write_en && (rd_addr !== 5'b0)) begin
+    if (write_en && (rd_addr != 5'b0)) begin
         registers[rd_addr] <= rd_data;
     end
 end
