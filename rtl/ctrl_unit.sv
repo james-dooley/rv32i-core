@@ -36,9 +36,7 @@ always_comb begin
             alu_op = 4'b0000;
             reg_write = 0;
         end
-                
         
-    
     endcase
 end
 endmodule

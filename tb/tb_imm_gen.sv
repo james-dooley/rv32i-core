@@ -1,13 +1,5 @@
 module tb_imm_gen;
-
-// Define the custom type
-typedef enum logic [2:0] {
-   imm_I,   //immediate
-   imm_S,   //store 
-   imm_B,   //branch
-   imm_U,   //upper imm
-   imm_J    //jump
-} format_t;
+import core_pkg::*;
 
 //Imm_gen signals
 
@@ -44,17 +36,17 @@ endtask
 
 initial begin
     //negative checks
-    check(imm_I, 32'hffb00093, 32'hFFFFFFFB); //addi x1, x0, -5
-    check(imm_S, 32'hfe20ac23, 32'hFFFFFFF8); //sw   x2, -8(x1)
-    check(imm_B, 32'hfe2088e3, 32'hFFFFFFF0); //beq  x1, x2, .-16
-    check(imm_J, 32'h801ff06f, 32'hFFFFF800); //jal  x0, .-2048
+    check(IMM_I, 32'hffb00093, 32'hFFFFFFFB); //addi x1, x0, -5
+    check(IMM_S, 32'hfe20ac23, 32'hFFFFFFF8); //sw   x2, -8(x1)
+    check(IMM_B, 32'hfe2088e3, 32'hFFFFFFF0); //beq  x1, x2, .-16
+    check(IMM_J, 32'h801ff06f, 32'hFFFFF800); //jal  x0, .-2048
 
     //positive checks 
-    check(imm_I, 32'h00500093, 32'h00000005); // addi x1, x0, 5
-    check(imm_S, 32'h0020a423, 32'h00000008); // sw   x2, 8(x1)
-    check(imm_B, 32'h00208863, 32'h00000010); // beq  x1, x2, .+16
-    check(imm_U, 32'h123451b7, 32'h12345000); //lui  x3, 0x12345 
-    check(imm_J, 32'h0010006f, 32'h00000800); // jal  x0, .+2048
+    check(IMM_I, 32'h00500093, 32'h00000005); // addi x1, x0, 5
+    check(IMM_S, 32'h0020a423, 32'h00000008); // sw   x2, 8(x1)
+    check(IMM_B, 32'h00208863, 32'h00000010); // beq  x1, x2, .+16
+    check(IMM_U, 32'h123451b7, 32'h12345000); //lui  x3, 0x12345 
+    check(IMM_J, 32'h0010006f, 32'h00000800); // jal  x0, .+2048
 
     if (errors == 0) $display("ALL TESTS PASSED");
     else $display("%0d TEST(S) FAILED", errors);
