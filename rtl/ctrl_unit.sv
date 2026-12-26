@@ -1,4 +1,6 @@
-module ctrl_unit(
+module ctrl_unit
+import core_pkg::*;
+(
     input logic [31:0] instruction,
 
     output logic reg_write,
@@ -36,7 +38,7 @@ always_comb begin
             alu_op = 4'b0000;
             reg_write = 0;
         end
-        
+
     endcase
 end
 endmodule
