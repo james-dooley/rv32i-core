@@ -24,8 +24,9 @@ package core_pkg;
     typedef enum logic  {
         RS2,   
         IMM  
-    } alu_b_src_t;
+    } alu_b_src_t; //for control unit
 
+    //Opcodes for control unit
     localparam logic [6:0] OP_R =         7'b0110011;
     localparam logic [6:0] OP_IMM_ARITH = 7'b0010011;
 

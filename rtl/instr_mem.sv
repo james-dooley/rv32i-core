@@ -1,6 +1,6 @@
 // 4KB SIZE
 
-module instr_mem #( parameter string MEM_FILE = "sw/instr_mem_src.hex")
+module instr_mem #( parameter string INSTR_MEM_FILE = "sw/instr_mem_src.hex")
 ( 
     /* verilator lint_off UNUSEDSIGNAL */
     input [31:0] instr_addr,
@@ -13,7 +13,7 @@ logic [31:0] instruction_memory [1023:0]; // create an array of 1024 words of si
 
 //Load instructions into memory
 initial begin
-    $readmemh(MEM_FILE, instruction_memory);
+    $readmemh(INSTR_MEM_FILE, instruction_memory);
 end
 
 always_comb begin
