@@ -21,4 +21,12 @@ package core_pkg;
         IMM_J    //jump
     } imm_format_t;
 
+    typedef enum logic  {
+        RS2,   
+        IMM  
+    } alu_b_src_t;
+
+    localparam logic [6:0] OP_R =         7'b0110011;
+    localparam logic [6:0] OP_IMM_ARITH = 7'b0010011;
+
 endpackage
