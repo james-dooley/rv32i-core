@@ -1,3 +1,5 @@
+// WIP, RTYPE UNTESTED
+
 module ctrl_unit
 import core_pkg::*;
 (
