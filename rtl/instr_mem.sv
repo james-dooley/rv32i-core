@@ -1,6 +1,6 @@
-// 4KB SIZE
-
-module instr_mem #( parameter string INSTR_MEM_FILE = "sw/instr_mem_src.hex")
+module instr_mem 
+#( parameter string INSTR_MEM_FILE = "sw/instr_mem_src.hex",
+parameter int INSTR_ADDR_WIDTH = 12) // 4KB memory
 ( 
     /* verilator lint_off UNUSEDSIGNAL */
     input [31:0] instr_addr,
@@ -9,7 +9,7 @@ module instr_mem #( parameter string INSTR_MEM_FILE = "sw/instr_mem_src.hex")
 );
 
 //Memory Array
-logic [31:0] instruction_memory [1023:0]; // create an array of 1024 words of size 32 bits
+logic [31:0] instruction_memory [2**(INSTR_ADDR_WIDTH-2)-1:0]; // create an array of 2^(INSTR_ADDR_WIDTH-2) words of size 32
 
 //Load instructions into memory
 initial begin
@@ -17,6 +17,6 @@ initial begin
 end
 
 always_comb begin
-    instr = instruction_memory[instr_addr[11:2]];
+    instr = instruction_memory[instr_addr[INSTR_ADDR_WIDTH-1:2]];
 end
 endmodule
